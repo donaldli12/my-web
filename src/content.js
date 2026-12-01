@@ -298,7 +298,8 @@ export const profileContent = {
         es: "Herramienta de moda con IA"
       },
       url: "https://www.instagram.com/viba_me/",
-      demoVideo: assetPath("/demos/viba.mov"),
+      demoVideo: assetPath("/demos/viba-enhanced.mp4"),
+      posterImage: assetPath("/demos/viba-poster.jpg"),
       description: {
         en: "Explore styles and try on new looks with AI.",
         zh: "用 AI 试穿不同风格，找到更多面的自己。",
