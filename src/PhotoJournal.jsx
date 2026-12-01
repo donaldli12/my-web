@@ -4,8 +4,8 @@ import { ChevronLeft, ChevronRight, Expand, Pause, Play, Volume2, VolumeX, X } f
 export function PhotoFrame({ photo, language, copy, onOpen, className = "", eager = false }) {
   return (
     <figure className={`me-photo ${className}`}>
-      <button type="button" className="me-photo-button" onClick={onOpen} aria-label={`${copy.openPhoto}: ${photo.caption[language]}`}>
-        <img src={photo.src} alt={photo.caption[language]} loading={eager ? "eager" : "lazy"} decoding="async" style={{ objectPosition: photo.position }} width="1200" height="1600" />
+      <button type="button" className="me-photo-button" onClick={onOpen} style={photo.width && photo.height ? { aspectRatio: `${photo.width} / ${photo.height}` } : undefined} aria-label={`${copy.openPhoto}: ${photo.caption[language]}`}>
+        <img src={photo.src} alt={photo.caption[language]} loading={eager ? "eager" : "lazy"} decoding="async" style={{ objectPosition: photo.position }} width={photo.width ?? 1200} height={photo.height ?? 1600} />
         <span className="me-photo-expand" aria-hidden="true"><Expand size={17} /></span>
       </button>
       <figcaption>{photo.caption[language]}</figcaption>

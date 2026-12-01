@@ -142,6 +142,12 @@ export const profileContent = {
     golfVideo: assetPath("/me/golf.mp4"),
     golfPoster: assetPath("/me/golf-poster.jpg"),
     chapterGalleries: {
+      zhengzhou: {
+        layout: "landscape",
+        photos: [
+          { src: assetPath("/me/chapters/zhengzhou-school.jpg"), width: 2400, height: 1800, position: "50% 50%", caption: { zh: "学生时代", en: "School days", es: "Recuerdos del colegio" } }
+        ]
+      },
       "saint-bede": {
         photos: [
           { src: assetPath("/me/chapters/chicago-dinner.jpg"), position: "50% 50%", caption: { zh: "餐桌旁的时光", en: "Around the table", es: "Alrededor de la mesa" } },
@@ -152,6 +158,13 @@ export const profileContent = {
       london: {
         photos: [
           { src: assetPath("/me/chapters/london-canary-wharf.jpg"), position: "50% 50%", caption: { zh: "Canary Wharf", en: "Canary Wharf", es: "Canary Wharf" } }
+        ]
+      },
+      "shanghai-beijing": {
+        layout: "landscape",
+        photos: [
+          { src: assetPath("/me/chapters/shanghai-beijing-portrait.jpg"), width: 2400, height: 1600, position: "50% 50%", caption: { zh: "冬日散步", en: "A winter walk", es: "Un paseo de invierno" } },
+          { src: assetPath("/me/chapters/shanghai-beijing-city.jpg"), width: 2400, height: 1600, position: "50% 50%", caption: { zh: "城市一角", en: "A corner of the city", es: "Un rincón de la ciudad" } }
         ]
       },
       "new-york": {
@@ -298,8 +311,8 @@ export const profileContent = {
         es: "Herramienta de moda con IA"
       },
       url: "https://www.instagram.com/viba_me/",
-      demoVideo: assetPath("/demos/viba-enhanced.mp4"),
-      posterImage: assetPath("/demos/viba-poster.jpg"),
+      demoVideo: assetPath("/demos/viba-showcase.mp4"),
+      posterImage: assetPath("/demos/viba-showcase-poster.jpg"),
       description: {
         en: "Explore styles and try on new looks with AI.",
         zh: "用 AI 试穿不同风格，找到更多面的自己。",

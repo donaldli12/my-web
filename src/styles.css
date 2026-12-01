@@ -449,6 +449,8 @@ a {
 .me-chapter-photos .me-photo:nth-child(even) { margin-top: 12px; transform: rotate(1.5deg); }
 .me-chapter-photos.is-single { max-width: 300px; grid-template-columns: minmax(0, 1fr); }
 .me-chapter-photos.is-graduation { max-width: 600px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.me-chapter-photos.is-landscape { max-width: 680px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.me-chapter-photos.is-single.is-landscape { grid-template-columns: minmax(0, 1fr); }
 .me-story-chapter:last-child { padding-bottom: 32px; }
 .me-golf-text p + p { margin-top: 16px; }
 .me-story-closing { max-width: 810px; margin: 80px auto 0; padding-top: 44px; border-top: 1px solid rgba(42,55,34,.18); text-align: center; color: #46533f; font-size: 17px; line-height: 1.95; }
@@ -537,9 +539,11 @@ a {
   .me-chapter-heading-row { gap: 10px; }
   .me-chapter-text { font-size: 16px; line-height: 1.95; }
   .me-chapter-photos,
-  .me-chapter-photos.is-graduation { display: flex; max-width: none; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--chapter-border, #84927e) transparent; }
+  .me-chapter-photos.is-graduation,
+  .me-chapter-photos.is-landscape { display: flex; max-width: none; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--chapter-border, #84927e) transparent; }
   .me-chapter-photos .me-photo { flex: 0 0 76%; scroll-snap-align: start; }
   .me-chapter-photos.is-single { display: grid; max-width: 300px; }
+  .me-chapter-photos.is-single.is-landscape { display: grid; max-width: none; }
   .me-story-closing { margin-top: 48px; padding-top: 30px; font-size: 16px; }
 }
 

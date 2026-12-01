@@ -73,7 +73,7 @@ export default function LifeStory({ story, galleries, language, copy, onOpenPhot
               {gallery && (
                 <div className="me-chapter-gallery">
                   {gallery.title && <h4>{gallery.title[language]}</h4>}
-                  <div className={`me-chapter-photos${gallery.photos.length === 1 ? " is-single" : ""}${gallery.photos.length === 4 ? " is-graduation" : ""}`} role="group" aria-label={gallery.title?.[language] ?? chapter.title}>
+                  <div className={`me-chapter-photos${gallery.photos.length === 1 ? " is-single" : ""}${gallery.photos.length === 4 ? " is-graduation" : ""}${gallery.layout === "landscape" ? " is-landscape" : ""}`} role="group" aria-label={gallery.title?.[language] ?? chapter.title}>
                     {gallery.photos.map((photo, index) => (
                       <PhotoFrame key={photo.src} photo={photo} language={language} copy={copy} onOpen={() => onOpenPhotos(gallery.photos, index)} />
                     ))}
