@@ -13,7 +13,8 @@ export const profileContent = {
     email: "donaldlizhengkun@outlook.com",
     phone: "+86 15838133788",
     instagram: "donaldli1",
-    twitter: "Oink772739o"
+    twitter: "Oink772739o",
+    linkedin: "https://www.linkedin.com/in/zhengkun-li-245bb024b/"
   },
   location: "Based in Shanghai/Los Angeles · Available for work",
   resumes: {

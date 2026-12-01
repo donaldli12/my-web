@@ -544,7 +544,7 @@ function HomePage({ language, onContact }) {
 
       <div className="home-content">
       <section className="home-projects-section px-4 py-10 sm:px-6 md:px-8 md:py-14">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1440px]">
           <div className="mb-6 text-center md:mb-8">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-black/42">
               {labels.selectedProjects}
@@ -557,29 +557,22 @@ function HomePage({ language, onContact }) {
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {profileContent.projects.map((project, index) => (
+          <div className="home-project-grid">
+            {profileContent.projects.map((project) => (
               <a
-                className="project-card home-project-card liquid-glass group flex min-h-full flex-col rounded-[24px] p-3 sm:p-4"
+                className="home-project-card"
                 href={project.url}
                 key={project.url}
                 rel="noreferrer"
                 target="_blank"
-                style={animationDelay(120 + index * 90)}
+                aria-label={project.title[language]}
               >
                 <ProjectMedia project={project} title={project.title[language]} />
-                <div className="flex flex-1 flex-col justify-between p-2 sm:p-3">
-                  <div>
-                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-black/42">
-                      {project.eyebrow[language]}
-                    </p>
-                    <div className="mt-3 flex items-center justify-between gap-3">
-                      <h3 className="display-font text-2xl font-normal leading-tight sm:text-3xl">{project.title[language]}</h3>
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black text-white transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                        <ArrowUpRight size={17} strokeWidth={1.8} />
-                      </span>
-                    </div>
-                    <p className="mt-4 text-sm leading-6 text-black/58">{project.description[language]}</p>
+                <div className="home-project-overlay">
+                  <p className="home-project-category">{project.eyebrow[language]}</p>
+                  <div className="home-project-details">
+                    <h3>{project.title[language]}</h3>
+                    <p>{project.description[language]}</p>
                   </div>
                 </div>
               </a>
@@ -629,7 +622,7 @@ function HomeAbout({ language }) {
 function ContactFooter({ language, onContact }) {
   const copy = profileContent.footer[language];
   const labels = profileContent.labels[language];
-  const { email, phone, instagram, twitter } = profileContent.contact;
+  const { email, phone, instagram, twitter, linkedin } = profileContent.contact;
   const goToTop = () => document.querySelector(".app-shell")?.scrollTo({ top: 0, behavior: "instant" });
 
   return (
@@ -643,6 +636,7 @@ function ContactFooter({ language, onContact }) {
           <h3>{copy.elsewhere}</h3>
           <a href={`https://www.instagram.com/${instagram}/`} target="_blank" rel="noreferrer">Instagram</a>
           <a href={`https://x.com/${twitter}`} target="_blank" rel="noreferrer">Twitter / X</a>
+          <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="https://github.com/donaldli12" target="_blank" rel="noreferrer">GitHub</a>
         </div>
         <nav aria-label={copy.explore}>
