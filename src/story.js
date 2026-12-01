@@ -176,7 +176,6 @@ const copy = {
       "这是关于我的一些故事。"
     ],
     chaptersLabel: "沿途的故事",
-    chaptersTitle: "一些城市，一些故事。",
     chaptersNavigation: "浏览经历章节",
     beyondTitle: "Beyond Work",
     beyondWork: [
@@ -199,7 +198,6 @@ const copy = {
       "These are a few of my stories."
     ],
     chaptersLabel: "Along the way",
-    chaptersTitle: "A few places. A few chapters.",
     chaptersNavigation: "Browse life chapters",
     beyondTitle: "Beyond Work",
     beyondWork: [
@@ -222,7 +220,6 @@ const copy = {
       "Estas son algunas de mis historias."
     ],
     chaptersLabel: "Por el camino",
-    chaptersTitle: "Lugares y capítulos de una vida.",
     chaptersNavigation: "Explorar etapas de mi vida",
     beyondTitle: "Beyond Work",
     beyondWork: [
