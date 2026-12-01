@@ -78,36 +78,33 @@ export const profileContent = {
   },
   homeAbout: {
     en: {
-      eyebrow: "The person behind the projects", link: "Read my story", contact: "Let's talk",
-      role: "AI product builder. Always curious.",
-      intro: "I explore product strategy, software, and creative AI — turning ideas into things people can use.",
-      statement: "From an idea to something useful.",
+      eyebrow: "The person behind the projects", link: "Read my story",
+      role: "Curious about people, technology, and what comes next.",
+      intro: "I explore AI products through strategy, code, and design. Outside work, I like golf, new cities, and conversations that wander.",
       disciplines: [
-        { title: "Product", text: "Understand the problem, shape the experience, and find the reason a product should exist." },
-        { title: "Development", text: "Turn ideas into working software. Build, learn, and improve through real use." },
-        { title: "Creative AI", text: "Bring models, tools, and design together to turn imagination into images, stories, and experiences." }
+        { title: "Product", text: "Finding the right problem, then shaping a useful experience." },
+        { title: "Development", text: "Making ideas tangible through code and iteration." },
+        { title: "Creative AI", text: "Exploring new ways to create with AI." }
       ]
     },
     zh: {
-      eyebrow: "作品背后的我", link: "看看我的故事", contact: "聊一聊",
-      role: "做 AI 产品，也始终保持好奇。",
-      intro: "在产品策略、软件开发和 AI 创作之间探索，把想法做成真正有用的东西。",
-      statement: "从一个想法，到一个有用的产品。",
+      eyebrow: "作品背后的我", link: "看看我的故事",
+      role: "喜欢思考，也喜欢观察这个世界。",
+      intro: "我在产品策略、软件开发与 AI 创作之间探索。工作之外，喜欢高尔夫、新的城市，还有和朋友漫无边际的聊天。",
       disciplines: [
-        { title: "产品", text: "从真实的问题出发，梳理产品的价值，也打磨每一次使用的体验。" },
-        { title: "开发", text: "把想法写成可以运行的软件，在构建和迭代中找到更好的答案。" },
-        { title: "AI 创作", text: "连接模型、工具与设计，让想象变成看得见、用得上的内容和体验。" }
+        { title: "产品", text: "从真实需求出发，打磨有用的体验。" },
+        { title: "开发", text: "用代码验证想法，在迭代中找到答案。" },
+        { title: "AI 创作", text: "连接模型与设计，让创作多一些可能。" }
       ]
     },
     es: {
-      eyebrow: "La persona detrás de los proyectos", link: "Lee mi historia", contact: "Hablemos",
-      role: "Creo productos de IA. Siempre curioso.",
-      intro: "Exploro estrategia de producto, software e IA creativa para convertir ideas en herramientas útiles.",
-      statement: "De una idea a algo útil.",
+      eyebrow: "La persona detrás de los proyectos", link: "Lee mi historia",
+      role: "Curioso por las personas, la tecnología y lo que viene.",
+      intro: "Exploro productos de IA a través de estrategia, código y diseño. Fuera del trabajo disfruto del golf, de nuevas ciudades y de conversaciones sin rumbo.",
       disciplines: [
-        { title: "Producto", text: "Entender el problema, dar forma a la experiencia y encontrar la razón de ser de un producto." },
-        { title: "Desarrollo", text: "Convertir ideas en software que funciona. Construir, aprender y mejorar con el uso real." },
-        { title: "IA creativa", text: "Unir modelos, herramientas y diseño para convertir imaginación en imágenes, historias y experiencias." }
+        { title: "Producto", text: "Encontrar el problema adecuado y crear una experiencia útil." },
+        { title: "Desarrollo", text: "Hacer tangibles las ideas mediante código e iteración." },
+        { title: "IA creativa", text: "Explorar nuevas formas de crear con IA." }
       ]
     }
   },

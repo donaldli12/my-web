@@ -587,14 +587,14 @@ function HomePage({ language, onContact }) {
           </div>
         </div>
       </section>
-      <HomeAbout language={language} onContact={onContact} />
+      <HomeAbout language={language} />
       <ContactFooter language={language} onContact={onContact} />
       </div>
     </main>
   );
 }
 
-function HomeAbout({ language, onContact }) {
+function HomeAbout({ language }) {
   const copy = profileContent.homeAbout[language];
   const about = profileContent.about[language];
   const photo = profileContent.personalMedia.heroPhotos[0];
@@ -602,26 +602,25 @@ function HomeAbout({ language, onContact }) {
   return (
     <section className="home-about" aria-labelledby="home-about-heading">
       <p className="home-about-eyebrow">{copy.eyebrow}</p>
-      <div className="home-about-profile">
-        <img className="home-about-avatar" src={photo.src} alt={profileContent.brand[language]} loading="lazy" decoding="async" width="240" height="240" style={{ objectPosition: photo.position }} />
-        <h2 id="home-about-heading">{about.title}</h2>
-        <p className="home-about-role">{copy.role}</p>
-        <p className="home-about-intro">{copy.intro}</p>
-        <div className="home-about-actions">
-          <button className="home-about-link" type="button" onClick={onContact}>{copy.contact}</button>
-          <a className="home-about-story" href="#me" onClick={() => document.querySelector(".app-shell")?.scrollTo({ top: 0, behavior: "instant" })}>{copy.link}</a>
+      <div className="home-about-main">
+        <figure className="home-about-portrait">
+          <img src={photo.src} alt={profileContent.brand[language]} loading="lazy" decoding="async" width="800" height="1000" style={{ objectPosition: photo.position }} />
+          <figcaption>{profileContent.mePage[language].note}</figcaption>
+        </figure>
+        <div className="home-about-profile">
+          <h2 id="home-about-heading">{about.title}</h2>
+          <p className="home-about-role">{copy.role}</p>
+          <p className="home-about-intro">{copy.intro}</p>
+          <a className="home-about-link" href="#me" onClick={() => document.querySelector(".app-shell")?.scrollTo({ top: 0, behavior: "instant" })}>{copy.link}</a>
         </div>
       </div>
-      <div className="home-about-approach">
-        <h3 className="home-about-statement">{copy.statement}</h3>
-        <div className="home-about-disciplines">
-          {copy.disciplines.map((discipline) => (
-            <article key={discipline.title}>
-              <h4>{discipline.title}</h4>
-              <p>{discipline.text}</p>
-            </article>
-          ))}
-        </div>
+      <div className="home-about-disciplines">
+        {copy.disciplines.map((discipline) => (
+          <div key={discipline.title}>
+            <h3>{discipline.title}</h3>
+            <p>{discipline.text}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
