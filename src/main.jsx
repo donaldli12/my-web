@@ -51,59 +51,32 @@ function LiquidButton({ children, className = "", style, ...props }) {
   );
 }
 
-function LiquidLink({ children, className = "", style, ...props }) {
-  return (
-    <a
-      className={`liquid-glass interactive-frame inline-flex shrink-0 items-center justify-center gap-2 text-base text-black transition-transform duration-300 ease-out hover:scale-[1.04] active:scale-[0.98] ${className}`}
-      style={style}
-      {...props}
-    >
-      <span className="relative z-10 inline-flex items-center justify-center gap-2">{children}</span>
-    </a>
-  );
-}
-
-function ResumePicker({ language, className = "", style, compact = false }) {
-  const [open, setOpen] = useState(false);
+function ResumeLinks({ language, onSelect }) {
   const labels = profileContent.labels[language];
+  const linkClass = "inline-flex min-h-11 items-center gap-1 rounded px-1 text-sm text-black/70 underline decoration-black/25 underline-offset-4 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:min-h-9";
 
   return (
-    <div className={`relative inline-flex ${className}`} style={style}>
-      <LiquidButton
-        className={`${compact ? "rounded-lg px-3 py-3" : "rounded-full px-4 py-2 md:px-6"} font-medium md:text-[15px]`}
-        aria-expanded={open}
-        aria-haspopup="menu"
-        onClick={() => setOpen((current) => !current)}
+    <div className="flex flex-wrap items-center gap-x-4">
+      <a
+        className={linkClass}
+        href={profileContent.resumes.english}
+        target="_blank"
+        rel="noreferrer"
+        onClick={onSelect}
       >
-        {labels.statement}
-        <ArrowUpRight size={16} strokeWidth={1.8} />
-      </LiquidButton>
-
-      <div
-        className="resume-menu interactive-frame absolute right-0 top-[calc(100%+10px)] z-50 w-48 rounded-2xl border border-white/12 bg-white/80 p-2 text-left shadow-2xl transition-all duration-300"
-        style={{
-          opacity: open ? 1 : 0,
-          transform: open ? "translateY(0)" : "translateY(-8px)",
-          pointerEvents: open ? "auto" : "none"
-        }}
+        {labels.englishResume}
+        <ArrowUpRight aria-hidden="true" size={12} />
+      </a>
+      <a
+        className={linkClass}
+        href={profileContent.resumes.chinese}
+        target="_blank"
+        rel="noreferrer"
+        onClick={onSelect}
       >
-        <a
-          className="interactive-soft block rounded-xl px-3 py-2 text-sm text-black transition-colors hover:bg-black/5"
-          href={profileContent.resumes.english}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {labels.englishResume}
-        </a>
-        <a
-          className="interactive-soft block rounded-xl px-3 py-2 text-sm text-black transition-colors hover:bg-black/5"
-          href={profileContent.resumes.chinese}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {labels.chineseResume}
-        </a>
-      </div>
+        {labels.chineseResume}
+        <ArrowUpRight aria-hidden="true" size={12} />
+      </a>
     </div>
   );
 }
@@ -253,28 +226,44 @@ function LanguagePicker({ language, setLanguage, className = "", style }) {
   );
 }
 
-function Navbar({ language, setLanguage, route, setRoute, onContact, onLocation }) {
-  const [menuOpen, setMenuOpen] = useState(false);
+function Navbar({ language, setLanguage, route, setRoute, onLocation }) {
+  const [openPanel, setOpenPanel] = useState(null);
+  const mobileTrigger = useRef(null);
+  const statementTrigger = useRef(null);
   const labels = profileContent.labels[language];
+  const menuOpen = openPanel === "mobile";
+  const statementOpen = openPanel === "statement";
+
+  function closePanel(restoreFocus = false) {
+    setOpenPanel(null);
+    if (restoreFocus) {
+      (menuOpen ? mobileTrigger : statementTrigger).current?.focus();
+    }
+  }
 
   function navigate(nextRoute) {
     setRoute(nextRoute);
     window.location.hash = nextRoute === "home" ? "" : nextRoute;
-    setMenuOpen(false);
-  }
-
-  function handleContact() {
-    setMenuOpen(false);
-    onContact();
+    closePanel();
   }
 
   function handleLocation() {
-    setMenuOpen(false);
+    closePanel();
     onLocation();
   }
 
+  function handleEscape(event) {
+    if (event.key === "Escape" && openPanel) {
+      event.preventDefault();
+      closePanel(true);
+    }
+  }
+
   return (
-    <header className={`relative z-50 px-4 py-4 text-black sm:px-6 md:px-8 md:py-6${route === "home" ? " home-sticky-nav" : ""}`}>
+    <header
+      className={`relative z-50 shrink-0 px-4 py-4 text-black sm:px-6 md:px-8 md:py-6${route === "home" ? " home-sticky-nav" : ""}`}
+      onKeyDown={handleEscape}
+    >
       <nav className="mx-auto flex max-w-7xl items-center justify-between">
         <button
           className="display-font animate-fade-rise flex h-8 items-center text-xl font-normal tracking-tight transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.03] hover:text-black/60 md:h-10 md:text-2xl"
@@ -286,7 +275,17 @@ function Navbar({ language, setLanguage, route, setRoute, onContact, onLocation 
         </button>
 
         <div className="hidden items-center gap-3 md:flex">
-          <ResumePicker language={language} className="animate-fade-rise" style={animationDelay(90)} />
+          <LiquidButton
+            ref={statementTrigger}
+            className="animate-fade-rise rounded-full px-4 py-2 font-medium md:px-6 md:text-[15px]"
+            style={animationDelay(90)}
+            aria-expanded={statementOpen}
+            aria-controls="statement-links"
+            onClick={() => setOpenPanel(statementOpen ? null : "statement")}
+            type="button"
+          >
+            {labels.statement}
+          </LiquidButton>
           {profileContent.navItems.map((item, index) => {
             if (item.action === "me") {
               return (
@@ -340,11 +339,14 @@ function Navbar({ language, setLanguage, route, setRoute, onContact, onLocation 
           />
 
           <LiquidButton
+            ref={mobileTrigger}
             className="animate-fade-rise relative h-10 w-10 rounded-full md:hidden"
             style={animationDelay(350)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpenPanel(menuOpen ? null : "mobile")}
+            type="button"
           >
             <Menu
               size={20}
@@ -362,100 +364,46 @@ function Navbar({ language, setLanguage, route, setRoute, onContact, onLocation 
         </div>
       </nav>
 
-      <MobileMenu
-        open={menuOpen}
-        route={route}
-        navigate={navigate}
-        language={language}
-        onLocation={handleLocation}
-      />
-    </header>
-  );
-}
+      <div id="statement-links" hidden={!statementOpen}>
+        <div className="mx-auto mt-3 hidden max-w-7xl justify-center border-t border-black/10 pt-2 md:flex">
+          <ResumeLinks language={language} onSelect={() => closePanel(true)} />
+        </div>
+      </div>
 
-function MobileMenu({ open, route, navigate, language, onLocation }) {
-  const labels = profileContent.labels[language];
-
-  return (
-    <div
-      className="absolute left-0 right-0 top-[72px] z-40 border-y border-white/10 bg-white/80 px-4 py-5 shadow-2xl transition-all duration-500 ease-out sm:px-6 md:hidden"
-      style={{
-        opacity: open ? 1 : 0,
-        pointerEvents: open ? "auto" : "none",
-        transform: open ? "translateY(0)" : "translateY(-1rem)"
-      }}
-    >
-      <div className="mx-auto flex max-w-3xl flex-col">
-        <div
-          className="rounded-lg px-3 py-3 transition-all duration-500 ease-out"
-          style={{
-            opacity: open ? 1 : 0,
-            transform: open ? "translateX(0)" : "translateX(-1.25rem)"
-          }}
-        >
-          <p className="mb-3 text-xs uppercase tracking-[0.22em] text-black/45">{labels.statement}</p>
-          <div className="flex flex-wrap gap-2">
-            <LiquidLink
-              className="rounded-full px-4 py-2"
-              href={profileContent.resumes.english}
-              target="_blank"
-              rel="noreferrer"
+      <div id="mobile-navigation" hidden={!menuOpen}>
+        <div className="mt-4 rounded-2xl border border-black/10 bg-white px-3 py-2 md:hidden">
+          <nav className="grid gap-1 border-b border-black/10 pb-2">
+            <button
+              className="min-h-11 rounded-lg px-2 text-left text-sm font-medium hover:bg-black/5 aria-[current=page]:bg-black/5"
+              aria-current={route === "me" ? "page" : undefined}
+              onClick={() => navigate("me")}
+              type="button"
             >
-              {labels.englishResume}
-            </LiquidLink>
-            <LiquidLink
-              className="rounded-full px-4 py-2"
-              href={profileContent.resumes.chinese}
-              target="_blank"
-              rel="noreferrer"
+              {labels.me}
+            </button>
+            <button
+              className="min-h-11 rounded-lg px-2 text-left text-sm font-medium hover:bg-black/5 aria-[current=page]:bg-black/5"
+              aria-current={route === "projects" ? "page" : undefined}
+              onClick={() => navigate("projects")}
+              type="button"
             >
-              {labels.chineseResume}
-            </LiquidLink>
+              {labels.projects}
+            </button>
+            <button
+              className="min-h-11 rounded-lg px-2 text-left text-sm font-medium hover:bg-black/5"
+              onClick={handleLocation}
+              type="button"
+            >
+              {labels.location}
+            </button>
+          </nav>
+          <div className="px-1 pt-2">
+            <p className="px-1 text-xs uppercase tracking-widest text-black/55">{labels.statement}</p>
+            <ResumeLinks language={language} onSelect={() => closePanel(true)} />
           </div>
         </div>
-
-        <button
-          className={`rounded-lg px-3 py-3 text-left text-sm font-medium transition-all duration-500 ease-out hover:bg-black/5 ${
-            route === "me" ? "text-black" : "text-black/78"
-          }`}
-          style={{
-            opacity: open ? 1 : 0,
-            transform: open ? "translateX(0)" : "translateX(-1.25rem)",
-            transitionDelay: "50ms"
-          }}
-          onClick={() => navigate("me")}
-        >
-          {labels.me}
-        </button>
-
-        <button
-          className={`rounded-lg px-3 py-3 text-left text-sm font-medium transition-all duration-500 ease-out hover:bg-black/5 ${
-            route === "projects" ? "text-black" : "text-black/78"
-          }`}
-          style={{
-            opacity: open ? 1 : 0,
-            transform: open ? "translateX(0)" : "translateX(-1.25rem)",
-            transitionDelay: "100ms"
-          }}
-          onClick={() => navigate("projects")}
-        >
-          {labels.projects}
-        </button>
-
-        <button
-          className="rounded-lg px-3 py-3 text-left text-sm font-medium text-black/78 transition-all duration-500 ease-out hover:bg-black/5"
-          style={{
-            opacity: open ? 1 : 0,
-            transform: open ? "translateX(0)" : "translateX(-1.25rem)",
-            transitionDelay: "150ms"
-          }}
-          onClick={onLocation}
-          type="button"
-        >
-          {labels.location}
-        </button>
       </div>
-    </div>
+    </header>
   );
 }
 
@@ -944,7 +892,6 @@ function App() {
           setLanguage={setLanguage}
           route={route}
           setRoute={setRoute}
-          onContact={() => setContactOpen(true)}
           onLocation={() => setLocationOpen(true)}
         />
         {route === "projects" ? (

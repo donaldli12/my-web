@@ -11,7 +11,7 @@ bun run dev
 
 ## GitHub Pages
 
-Source code lives on `main`. GitHub Pages serves the compiled website from the root of `gh-pages`.
+Publish this website exclusively to GitHub Pages. Source code lives on `main`. GitHub Pages serves the compiled website from the root of `gh-pages`.
 
 Build for the repository's `/my-web/` URL:
 
