@@ -160,6 +160,17 @@ export const profileContent = {
           { src: assetPath("/me/chapters/london-canary-wharf.jpg"), position: "50% 50%", caption: { zh: "Canary Wharf", en: "Canary Wharf", es: "Canary Wharf" } }
         ]
       },
+      pittsburgh: {
+        photos: [
+          {
+            src: assetPath("/me/chapters/pittsburgh-summer.jpg"),
+            width: 1800,
+            height: 2400,
+            position: "50% 50%",
+            caption: { zh: "匹兹堡的夏天", en: "Summer in Pittsburgh", es: "Verano en Pittsburgh" }
+          }
+        ]
+      },
       "shanghai-beijing": {
         layout: "landscape",
         photos: [
