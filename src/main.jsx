@@ -6,9 +6,11 @@ import {
   BriefcaseBusiness,
   Code2,
   Database,
+  Github,
   GraduationCap,
   Globe2,
   Instagram,
+  Linkedin,
   Mail,
   MapPin,
   Menu,
@@ -20,6 +22,7 @@ import {
 import { profileContent } from "./content";
 import { GolfFilm, PhotoFrame, PhotoLightbox } from "./PhotoJournal";
 import LifeStory from "./LifeStory";
+import FooterWordmark from "./FooterWordmark";
 import useHomeScroll from "./useHomeScroll";
 import "./styles.css";
 
@@ -567,25 +570,37 @@ function HomeAbout({ language }) {
   );
 }
 
+function XLogo({ size, ...props }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M18.9 2h3.4l-7.4 8.5L23.6 22h-6.9l-5.4-7-6.2 7H1.7l8-9.1L.9 2H8l4.9 6.5L18.9 2Zm-1.2 18h1.9L7 4H5l12.7 16Z" />
+    </svg>
+  );
+}
+
 function ContactFooter({ language, onContact }) {
   const copy = profileContent.footer[language];
   const labels = profileContent.labels[language];
+  const name = profileContent.brand[language];
   const { email, phone, instagram, twitter, linkedin } = profileContent.contact;
+  const socialLinks = [
+    { label: "Instagram", href: `https://www.instagram.com/${instagram}/`, icon: Instagram },
+    { label: "Twitter / X", href: `https://x.com/${twitter}`, icon: XLogo },
+    { label: "LinkedIn", href: linkedin, icon: Linkedin },
+    { label: "GitHub", href: "https://github.com/donaldli12", icon: Github }
+  ];
   const goToTop = () => document.querySelector(".app-shell")?.scrollTo({ top: 0, behavior: "instant" });
 
   return (
     <footer className="contact-footer" aria-labelledby="contact-footer-heading">
-      <div className="contact-footer-invitation">
-        <h2 id="contact-footer-heading"><span className="contact-footer-dot" aria-hidden="true" />{copy.title}<br /><em>{copy.emphasis}</em></h2>
-        <a className="contact-footer-email" href={`mailto:${email}`}>{email}</a>
-      </div>
       <div className="contact-footer-links">
-        <div>
-          <h3>{copy.elsewhere}</h3>
-          <a href={`https://www.instagram.com/${instagram}/`} target="_blank" rel="noreferrer">Instagram</a>
-          <a href={`https://x.com/${twitter}`} target="_blank" rel="noreferrer">Twitter / X</a>
-          <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://github.com/donaldli12" target="_blank" rel="noreferrer">GitHub</a>
+        <div className="contact-footer-invitation">
+          <h2 id="contact-footer-heading">
+            <span className="contact-footer-dot" aria-hidden="true" />
+            {copy.title} <em>{copy.emphasis}</em>
+          </h2>
+          <a className="contact-footer-email" href={`mailto:${email}`}>{email}</a>
+          <a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a>
         </div>
         <nav aria-label={copy.explore}>
           <h3>{copy.explore}</h3>
@@ -593,14 +608,19 @@ function ContactFooter({ language, onContact }) {
           <a href="#me" onClick={goToTop}>{labels.me}</a>
           <button type="button" onClick={onContact}>{labels.contact}</button>
         </nav>
-        <div>
-          <h3>{copy.contact}</h3>
-          <a href={`mailto:${email}`}>{email}</a>
-          <a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a>
+        <div className="contact-footer-socials">
+          <h3>{copy.elsewhere}</h3>
+          {socialLinks.map(({ label, href, icon: Icon }) => (
+            <a href={href} key={label} target="_blank" rel="noreferrer">
+              <Icon size={17} strokeWidth={1.65} aria-hidden="true" focusable="false" />
+              {label}
+            </a>
+          ))}
         </div>
       </div>
+      <FooterWordmark name={name} />
       <div className="contact-footer-bottom">
-        <p>© {new Date().getFullYear()} {profileContent.brand[language]}</p>
+        <p>© {new Date().getFullYear()} {name}</p>
         <p>{copy.note}</p>
       </div>
     </footer>
