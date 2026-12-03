@@ -8,7 +8,6 @@ export function PhotoFrame({ photo, language, copy, onOpen, className = "", eage
         <img src={photo.src} alt={photo.caption[language]} loading={eager ? "eager" : "lazy"} decoding="async" style={{ objectPosition: photo.position }} width={photo.width ?? 1200} height={photo.height ?? 1600} />
         <span className="me-photo-expand" aria-hidden="true"><Expand size={17} /></span>
       </button>
-      <figcaption>{photo.caption[language]}</figcaption>
     </figure>
   );
 }
@@ -37,7 +36,6 @@ export function PhotoLightbox({ photos, index, setIndex, language, copy }) {
           <img src={photo.src} alt={photo.caption[language]} />
           <div className="me-lightbox-footer">
             <button type="button" aria-label={copy.previousPhoto} onClick={() => move(-1)}><ChevronLeft size={22} /></button>
-            <p>{photo.caption[language]} <span>{index + 1} / {photos.length}</span></p>
             <button type="button" aria-label={copy.nextPhoto} onClick={() => move(1)}><ChevronRight size={22} /></button>
           </div>
         </div>
