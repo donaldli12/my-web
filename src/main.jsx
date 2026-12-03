@@ -567,7 +567,7 @@ function HomePage({ language, onContact }) {
                 target="_blank"
                 aria-label={project.title[language]}
               >
-                <ProjectMedia project={project} title={project.title[language]} />
+                <ProjectMedia project={project.homeMedia ?? project} title={project.title[language]} />
                 <div className="home-project-overlay">
                   <p className="home-project-category">{project.eyebrow[language]}</p>
                   <div className="home-project-details">

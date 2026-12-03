@@ -304,6 +304,10 @@ export const profileContent = {
       },
       url: "https://flowith.io/home/",
       demoVideo: assetPath("/demos/flowith-1080p.mp4"),
+      homeMedia: {
+        demoVideo: assetPath("/demos/flowith-home.mp4"),
+        posterImage: assetPath("/demos/flowith-home-poster.jpg")
+      },
       description: {
         en: "An AI canvas for research, creation, and coding in one workflow.",
         zh: "在同一张 AI 画布里，完成研究、创作与编码。",
