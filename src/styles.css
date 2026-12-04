@@ -698,7 +698,6 @@ a {
 .contact-footer a:focus-visible, .contact-footer button:focus-visible { outline: 2px solid #526d45; outline-offset: 4px; border-radius: 2px; }
 
 .footer-wordmark {
-  position: relative;
   container-type: inline-size;
   max-width: 1200px;
   margin: clamp(36px, 6vw, 84px) auto 0;
@@ -707,8 +706,8 @@ a {
   user-select: none;
 }
 
-.footer-wordmark-filter { position: absolute; pointer-events: none; }
-.footer-wordmark-solid, .footer-wordmark-ripple {
+.footer-wordmark-text {
+  position: relative;
   display: block;
   font-size: min(17vw, 240px);
   font-size: 20.25cqw;
@@ -718,35 +717,33 @@ a {
   white-space: nowrap;
 }
 
-.lang-zh .footer-wordmark-solid, .lang-zh .footer-wordmark-ripple {
+.lang-zh .footer-wordmark-text {
   font-size: min(24vw, 336px);
   font-size: 28cqw;
   letter-spacing: -.055em;
 }
 
-.footer-wordmark-ripple {
-  display: none;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .footer-wordmark-text::after {
+      position: absolute;
+      inset: 0;
+      content: attr(data-name);
+      background-image: radial-gradient(
+        ellipse clamp(70px, 14vw, 190px) clamp(56px, 10vw, 132px)
+        at var(--wordmark-highlight, 50% 50%),
+        #71866b 8%,
+        transparent 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms ease;
+    }
 
-.footer-wordmark-ripple > span { display: block; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .footer-wordmark[data-rippling] {
-    --ripple-mask: ellipse clamp(52px, 11vw, 150px) clamp(40px, 8vw, 108px) at var(--ripple-center);
-  }
-
-  .footer-wordmark[data-rippling] .footer-wordmark-solid {
-    -webkit-mask-image: radial-gradient(var(--ripple-mask), transparent 24%, #000 100%);
-    mask-image: radial-gradient(var(--ripple-mask), transparent 24%, #000 100%);
-  }
-
-  .footer-wordmark[data-rippling] .footer-wordmark-ripple {
-    display: block;
-    -webkit-mask-image: radial-gradient(var(--ripple-mask), #000 24%, transparent 100%);
-    mask-image: radial-gradient(var(--ripple-mask), #000 24%, transparent 100%);
+    .footer-wordmark-text:hover::after { opacity: .85; }
   }
 }
 
